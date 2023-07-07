@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"io/ioutil"
 	"net/http"
 	"os"
@@ -121,9 +120,6 @@ func Dowloader(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("inputinresult")
 	banner := r.FormValue("bannerinresult")
 	asciiArt, _ := dpkg.AsciiGenerator(text, banner)
-	fmt.Println(text)
-	fmt.Println(banner)
-	fmt.Println(asciiArt)
 
 	tmpFile, err := ioutil.TempFile("", "zone01.txt")
 	if err != nil {
