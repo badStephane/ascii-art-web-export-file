@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, 
+    initial-scale=1.00, maximum-scale=1.5, minimum-scale=0.75">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>Ascii-art-web</title>
+</head>
+<body>
+    <div class="navbar">
+        <a href="">Ascii-Art-Web</a>
+    </div><br><br>
+    <div class="text-center">
+        <h1 class="title">𝖂𝖊𝖑𝖈𝖔𝖒𝖊 𝖙𝖔 𝕬𝖘𝖈𝖎𝖎 𝕬𝖗𝖙 𝖂𝖊𝖇</h1>
+        <form method="POST" action="/ascii-art" class="container-fluid justify-content-center mt-2">
+            <div class="radio">
+                <input class="radio-input" type="radio" name="banner" id="standard" value="standard" checked>
+                <label class="radio-label" for="standard">STANDARD</label>
+                <input class="radio-input" type="radio" name="banner" id="shadow" value="shadow">
+                <label class="radio-label" for="shadow">SHADOW</label>
+                <input class="radio-input" type="radio" name="banner" id="thinkertoy" value="thinkertoy">
+                <label class="radio-label third" for="thinkertoy">THINKERTOY</label>
+               </div>
+            <div class="row">
+                <div class="col">
+                    <textarea cols="150" rows="18" id="text-area" name="input"
+                    placeholder=" Choose the font and write something..." ></textarea>
+                </div>
+                <div id="fm-buttons">
+                    <input type="submit" id="generator" value="Submit">
+                    <a href="/"><button id="reset" type="button">Reset</button></a>
+                    
+                </div>
+            </div>
+        </form>
+    </div>
+    <br><br><br>
+    <footer class="footer">
+            <!-- <div class="col-md-8 col-sm-6 col-xs-12"> -->
+              <p class="copyright-text">Copyright &copy; 2023 All Rights Reserved by Zone01 Dakar.
+              </p>
+          <!-- </div> -->
+    </footer>
+</body>
+
+</html>

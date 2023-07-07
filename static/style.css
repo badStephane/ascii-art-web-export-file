@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-zoom:  50;
+    max-zoom: 200;
+    min-height: 100vh;
+    display: flex;
+    flex-flow: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+form {
+    display: flex;  
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;    
+}
+
+#text-area {
+    width: 80vw;
+    height: 50vh;
+    overflow: scroll;
+    resize: unset;
+    padding: 10px;
+}
+
+.navbar {
+    display: flex;
+    background-color: #333;
+    width: 100%;
+    height: 40px;
+    padding-top: 7px;
+}
+
+.navbar a {
+    color: white;
+    text-align: center; 
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 17px;
+    margin-top: px;
+}
+
+/* .navbar, .text-center, .footer {
+    flex-grow: 1;
+} */
+
+
+.footer {
+    display: flex;
+    background-color: #333;
+    width: 100%;
+    padding: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer  p {
+    color: white;
+    text-align: center;
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
+#fm-buttons {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 14px;
+}
+
+#generator, #reset {
+    background-color: rgb(249, 249, 249);
+    padding: 5px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+}
+
+.button-style{
+    background-color: rgb(246, 5, 5);
+    color: white;
+    padding: 5px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+}
+
+.fm-buttons a {
+    text-decoration: none;
+}
+
+.row {
+    border: solid #333;
+    text-align: center;
+    background-color: #2e2c29;
+}
+
+.col {
+    flex: 1;
+    padding: 1em;
+}
+
+.radio {
+    display: inline-flex;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+    margin: 25px;
+    border-radius: 25px;
+}
+
+.radio input {
+    display: none;
+}
+
+.radio label {
+    font-weight: bold;
+    font-family: sans-serif;
+    color: black;
+    background: white;
+    cursor: pointer;
+    transition: background 0.1s;
+    font-size: 15px;
+    padding: 8px 8px;
+    width: 100%;
+}
+
+.radio-input:checked + .radio-label {
+    background: bisque;
+    border-bottom: 3px solid black;
+}
+
+
+#result  {
+    background-color: white;
+    padding: 10px;
+    text-align: left;
+    border: 10px solid black;
+    width: 80vw;
+    height: 50vh;
+    overflow: scroll;
+    resize: unset;
+}
+
+.back-btn{
+    background-color: rgb(249, 249, 249);
+    padding: 5px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 1 black;
+}
+
+#msg {
+    text-align: center  ;
+    font-size: 800%;
+	font-weight: 900    ;
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
+	background-image: url('https://cdn.pixabay.com/photo/2018/12/29/08/08/background-3901037_1280.jpg');
+}
+
+h2 {
+    text-transform: uppercase;
+}
