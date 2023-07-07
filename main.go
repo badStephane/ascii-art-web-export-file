@@ -11,9 +11,9 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handlers.HomeHandler)
 	mux.HandleFunc("/ascii-art", handlers.CreateAsciiHandler)
+	mux.HandleFunc("/download", handlers.Dowloader)
 
 	fileserver := http.FileServer(http.Dir("./static/"))
-	// fileserver := http.FileServer(http.FS()("./static/"))
 	mux.Handle("/static/", http.StripPrefix("/static", fileserver))
 
 	fmt.Printf("starting server on http://localhost:8080\n")

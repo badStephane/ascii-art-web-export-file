@@ -1,13 +1,19 @@
 package handlers
 
 import (
+	"fmt"
+	"io/ioutil"
 	"net/http"
+	"os"
+	"strconv"
 	"text/template"
 	"webart/dpkg"
 )
 
 type Ascii struct {
-	Art string
+	Art    string
+	Input  string
+	Banner string
 }
 
 type err struct {
@@ -60,7 +66,9 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(400, w, r)
 		return
 	}
-	output := Ascii{Art: asciiArt}
+	// Create the output file
+
+	output := Ascii{Art: asciiArt, Input: text, Banner: banner}
 
 	tmpl, err := template.ParseFiles("templates/result.html")
 	if err != nil {
@@ -107,4 +115,37 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(num)
 	t.Execute(w, err{ErrorNumber: num, ErrorData: text, ErrorDescription: description})
+}
+
+func Dowloader(w http.ResponseWriter, r *http.Request) {
+	text := r.FormValue("inputinresult")
+	banner := r.FormValue("bannerinresult")
+	asciiArt, _ := dpkg.AsciiGenerator(text, banner)
+	fmt.Println(text)
+	fmt.Println(banner)
+	fmt.Println(asciiArt)
+
+	tmpFile, err := ioutil.TempFile("", "zone01.txt")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	defer os.Remove(tmpFile.Name())
+
+	_, err = tmpFile.Write([]byte(asciiArt))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	fileInfo, err := tmpFile.Stat()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/plain")
+	w.Header().Set("Content-Length", strconv.FormatInt(fileInfo.Size(), 10))
+	w.Header().Set("Content-Disposition", "attachment; filename=\"zone01.txt\"")
+	http.ServeFile(w, r, tmpFile.Name())
 }

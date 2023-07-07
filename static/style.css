@@ -174,3 +174,7 @@ form {
 h2 {
     text-transform: uppercase;
 }
+
+.download{
+    display: none;
+}

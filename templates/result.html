@@ -11,15 +11,19 @@
   <div class="navbar">
     <a href="/">Ascii-Art-Web</a>
   </div><br><br><br><br>
-    <h1 class="title">Your result</h1>
+  <h1 class="title">Your result</h1>
+  <form action="/download">
     <pre id="result">{{.Art}}</pre><br><br><br>
-    <a href="/"><input type="submit" value="GO BACK" class="back-btn"/></a>
+    <input class="download" name="inputinresult" value="{{.Input}}">
+    <input class="download" name="bannerinresult" value="{{.Banner}}">
+    <input type="submit" value="Download">
+  </form>
+
+  <a href="/"><input type="submit" value="GO BACK" class="back-btn"/></a>
+
   <br><br>
   <footer class="footer">
-    <!-- <div class="col-md-8 col-sm-6 col-xs-12"> -->
-      <p class="copyright-text">Copyright &copy; 2023 All Rights Reserved by Zone01 Dakar.
-      </p>
-  <!-- </div> -->
+      <p class="copyright-text">Copyright &copy; 2023 All Rights Reserved by Zone01 Dakar.</p>
 </footer>
 </body>   
 
