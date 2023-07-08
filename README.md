@@ -1,4 +1,4 @@
-## ASCII Art Web Dockerize
+## ASCII Art Web Export-File
 
 The program allows users to draw ASCII Art from the input.  
 Users are supposed to input only ASCII characters.  
@@ -15,7 +15,7 @@ Clone the project
 Go to the project directory
 
 ```bash
-  cd ascii-art-web-dockerize
+  cd ascii-art-web-export-file
 ```
 
 **Examples how to run the program:**
@@ -27,10 +27,7 @@ _make sure you are in project directory_
 go run main.go or go run .
 ```
 
-***or***
-```bash
 
-```
 
 
 1. Open http://localhost:8080/ in a browser
