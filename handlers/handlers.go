@@ -1,13 +1,21 @@
 package handlers
 
 import (
+	"fmt"
+	"io"
+	"io/ioutil"
+	"log"
 	"net/http"
+	"os"
+	"strconv"
 	"text/template"
+	"time"
 	"webart/dpkg"
 )
 
 type Ascii struct {
-	Art string
+	Art      string
+	Filename string
 }
 
 type err struct {
@@ -60,7 +68,15 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 		ErrorHandler(400, w, r)
 		return
 	}
-	output := Ascii{Art: asciiArt}
+
+	fname := fmt.Sprintf("result-%s.txt", time.Now().Format("2006-01-02 15:04:05"))
+
+	err = ioutil.WriteFile(fname, []byte(asciiArt), 0644)
+	if err != nil {
+		log.Println(err)
+	}
+
+	output := Ascii{Art: asciiArt, Filename: fname}
 
 	tmpl, err := template.ParseFiles("templates/result.html")
 	if err != nil {
@@ -69,6 +85,35 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	err = tmpl.Execute(w, output)
+	if err != nil {
+		fmt.Println(err)
+		ErrorHandler(500, w, r)
+	}
+}
+
+func DownloadHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		ErrorHandler(405, w, r)
+		return
+	}
+	fname := r.URL.Query().Get("file")
+
+	content, err := ioutil.ReadFile(fname)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+
+	file, err := os.Open(fname)
+	if err != nil {
+		ErrorHandler(500, w, r)
+	}
+
+	w.Header().Set("Content-Type", "text/plain")
+	w.Header().Set("Content-Length", strconv.Itoa(len(content)))
+	w.Header().Set("Content-Disposition", "attachment; filename=fname")
+
+	_, err = io.Copy(w, file)
+
 	if err != nil {
 		ErrorHandler(500, w, r)
 	}
@@ -86,6 +131,7 @@ func ValidInput(s string) bool {
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 
 	var text, description string
+
 	switch num {
 	case 405:
 		text = "Bad Method"
@@ -100,7 +146,9 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		text = "Internal Server Error."
 		description = "Something unexpected happened on the server."
 	}
+
 	t, e := template.ParseFiles("./templates/error.html")
+
 	if e != nil {
 		http.Error(w, "Internal Server Error", 500)
 		return
