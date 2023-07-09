@@ -10,9 +10,9 @@ import (
 )
 
 type Ascii struct {
-	Art    string
 	Input  string
 	Banner string
+	Art    string
 }
 
 type err struct {
@@ -50,22 +50,16 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("input")
 	banner := r.FormValue("banner")
 
-	if text == "" || banner == "" {
-		ErrorHandler(400, w, r)
-		return
-	}
-
 	// Generate the ASCII art
 	asciiArt, err := dpkg.AsciiGenerator(text, banner)
 	if err != nil {
+		if err.Error() == "Bad Request" {
+			ErrorHandler(400, w, r)
+			return
+		}
 		ErrorHandler(404, w, r)
 		return
 	}
-	if asciiArt == "" {
-		ErrorHandler(400, w, r)
-		return
-	}
-	// Create the output file
 
 	output := Ascii{Art: asciiArt, Input: text, Banner: banner}
 
@@ -81,13 +75,34 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func ValidInput(s string) bool {
-	for _, r := range s {
-		if r != 10 && (r < 32 || r > 126) {
-			return false
-		}
+func Dowloader(w http.ResponseWriter, r *http.Request) {
+	text := r.FormValue("input")
+	banner := r.FormValue("banner")
+	asciiArt, _ := dpkg.AsciiGenerator(text, banner)
+
+	tmpFile, err := ioutil.TempFile("", "result.txt")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
-	return true
+	defer os.Remove(tmpFile.Name())
+
+	_, err = tmpFile.Write([]byte(asciiArt))
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	fileInfo, err := tmpFile.Stat()
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	w.Header().Set("Content-Type", "text/plain")
+	w.Header().Set("Content-Length", strconv.FormatInt(fileInfo.Size(), 10))
+	w.Header().Set("Content-Disposition", "attachment; filename=\"result.txt\"")
+	http.ServeFile(w, r, tmpFile.Name())
 }
 
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {

@@ -2,6 +2,7 @@ package dpkg
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -10,13 +11,9 @@ import (
 // RevolveAscii receive a list of arguments and prints the corresponding ascii-art graphical representation with the adequate formatting.
 func AsciiGenerator(input, banner string) (string, error) {
 	var result string
-	input = strings.ReplaceAll(input, "\r\n", "\\n")
-	if !ValidInput(input) {
-		fmt.Printf("%s: Input must contain readeable ascii characters only\n", input)
-		return "", nil
-	}
-	if !IsValidBanner(banner) {
-		return "", nil
+	input = strings.ReplaceAll(input, "\r\n", "\n")
+	if !ValidInput(input) || !IsValidBanner(banner) {
+		return "", errors.New("Bad Request")
 	}
 	// Get the lines of the banner and generate the asciiMap
 	banner = fmt.Sprintf("banners/%s.txt", banner)
@@ -31,10 +28,10 @@ func AsciiGenerator(input, banner string) (string, error) {
 	if len(input) == 0 {
 		return "", nil
 	}
-	if input == "\\n" {
-		return "\n", nil
+	if input == "\n" {
+		return input, nil
 	}
-	table := strings.Split(input, "\\n")
+	table := strings.Split(input, "\n")
 	if HaveEmpyStrings(table) {
 		i := 1
 		for i < len(table) {
@@ -126,10 +123,16 @@ func HaveEmpyStrings(table []string) bool {
 }
 
 func IsValidBanner(s string) bool {
+	if s == "" {
+		return false
+	}
 	return s == "shadow" || s == "standard" || s == "thinkertoy" || s == "fire"
 }
 
 func ValidInput(s string) bool {
+	if s == "" {
+		return false
+	}
 	for _, r := range s {
 		if r != 10 && (r < 32 || r > 126) {
 			return false
