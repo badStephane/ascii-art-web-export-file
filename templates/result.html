@@ -14,8 +14,8 @@
   <h1 class="title">Your result</h1>
   <form action="/download">
     <pre id="result">{{.Art}}</pre><br><br>
-    <input class="downl" name="inputinresult" value="{{.Input}}">
-    <input class="downl" name="bannerinresult" value="{{.Banner}}">
+    <input type="hidden" class="downl" name="inputinresult" value="{{.Input}}">
+    <input type="hidden" class="downl" name="bannerinresult" value="{{.Banner}}">
     <input type="submit" value="Download" class="back-btn a">
   </form>
   <a href="/"><input type="submit" value="GO BACK" class="back-btn"/></a>
