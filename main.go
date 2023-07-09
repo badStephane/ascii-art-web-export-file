@@ -11,7 +11,7 @@ func main() {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/", handlers.HomeHandler)
 	mux.HandleFunc("/ascii-art", handlers.CreateAsciiHandler)
-	mux.HandleFunc("/download", handlers.DownloadHandler)
+	mux.HandleFunc("/download", handlers.Dowloader)
 
 	fileserver := http.FileServer(http.Dir("./static/"))
 	mux.Handle("/static/", http.StripPrefix("/static", fileserver))

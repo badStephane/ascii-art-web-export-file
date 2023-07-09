@@ -161,6 +161,10 @@ form {
     border: 1 black;
 }
 
+.back-btn.a{
+    margin-top: 10px;
+}
+
 #msg {
     text-align: center  ;
     font-size: 800%;
@@ -173,4 +177,8 @@ form {
 
 h2 {
     text-transform: uppercase;
+}
+
+.downl{
+    display: none;
 }

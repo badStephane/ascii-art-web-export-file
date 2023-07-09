@@ -1,21 +1,18 @@
 package handlers
 
 import (
-	"fmt"
-	"io"
 	"io/ioutil"
-	"log"
 	"net/http"
 	"os"
 	"strconv"
 	"text/template"
-	"time"
 	"webart/dpkg"
 )
 
 type Ascii struct {
-	Art      string
-	Filename string
+	Input  string
+	Banner string
+	Art    string
 }
 
 type err struct {
@@ -53,30 +50,18 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("input")
 	banner := r.FormValue("banner")
 
-	if text == "" || banner == "" {
-		ErrorHandler(400, w, r)
-		return
-	}
-
 	// Generate the ASCII art
 	asciiArt, err := dpkg.AsciiGenerator(text, banner)
 	if err != nil {
+		if err.Error() == "Bad Request" {
+			ErrorHandler(400, w, r)
+			return
+		}
 		ErrorHandler(404, w, r)
 		return
 	}
-	if asciiArt == "" {
-		ErrorHandler(400, w, r)
-		return
-	}
 
-	fname := fmt.Sprintf("result-%s.txt", time.Now().Format("2006-01-02 15:04:05"))
-
-	err = ioutil.WriteFile(fname, []byte(asciiArt), 0644)
-	if err != nil {
-		log.Println(err)
-	}
-
-	output := Ascii{Art: asciiArt, Filename: fname}
+	output := Ascii{Art: asciiArt, Input: text, Banner: banner}
 
 	tmpl, err := template.ParseFiles("templates/result.html")
 	if err != nil {
@@ -86,52 +71,43 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, output)
 	if err != nil {
-		fmt.Println(err)
 		ErrorHandler(500, w, r)
 	}
 }
 
-func DownloadHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		ErrorHandler(405, w, r)
+func Dowloader(w http.ResponseWriter, r *http.Request) {
+	text := r.FormValue("input")
+	banner := r.FormValue("banner")
+	asciiArt, _ := dpkg.AsciiGenerator(text, banner)
+
+	tmpFile, err := ioutil.TempFile("", "result.txt")
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	fname := r.URL.Query().Get("file")
+	defer os.Remove(tmpFile.Name())
 
-	content, err := ioutil.ReadFile(fname)
+	_, err = tmpFile.Write([]byte(asciiArt))
 	if err != nil {
-		ErrorHandler(500, w, r)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 
-	file, err := os.Open(fname)
+	fileInfo, err := tmpFile.Stat()
 	if err != nil {
-		ErrorHandler(500, w, r)
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 
 	w.Header().Set("Content-Type", "text/plain")
-	w.Header().Set("Content-Length", strconv.Itoa(len(content)))
-	w.Header().Set("Content-Disposition", "attachment; filename=fname")
-
-	_, err = io.Copy(w, file)
-
-	if err != nil {
-		ErrorHandler(500, w, r)
-	}
-}
-
-func ValidInput(s string) bool {
-	for _, r := range s {
-		if r != 10 && (r < 32 || r > 126) {
-			return false
-		}
-	}
-	return true
+	w.Header().Set("Content-Length", strconv.FormatInt(fileInfo.Size(), 10))
+	w.Header().Set("Content-Disposition", "attachment; filename=\"result.txt\"")
+	http.ServeFile(w, r, tmpFile.Name())
 }
 
 func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 
 	var text, description string
-
 	switch num {
 	case 405:
 		text = "Bad Method"
@@ -146,9 +122,7 @@ func ErrorHandler(num int, w http.ResponseWriter, r *http.Request) {
 		text = "Internal Server Error."
 		description = "Something unexpected happened on the server."
 	}
-
 	t, e := template.ParseFiles("./templates/error.html")
-
 	if e != nil {
 		http.Error(w, "Internal Server Error", 500)
 		return

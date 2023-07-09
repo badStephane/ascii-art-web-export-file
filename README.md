@@ -1,4 +1,4 @@
-## ASCII Art Web Dockerize
+## ASCII Art Web Export-File
 
 The program allows users to draw ASCII Art from the input.  
 Users are supposed to input only ASCII characters.  
@@ -9,40 +9,32 @@ Users are given three options of banner type i.e. Standard, Shadow, Thinkertoy.
 Clone the project
 
 ```bash
-  git clone https://learn.zone01dakar.sn/git/frdiouf/ascii-art-web-dockerize.git
+  git clone https://learn.zone01dakar.sn/git/abdbalde/ascii-art-web-export-file.git
 ```
 
 Go to the project directory
 
 ```bash
-  cd ascii-art-web-dockerize
+  cd ascii-art-web-export-file
 ```
 
 **Examples how to run the program:**
 
 _make sure you are in project directory_
 
-***Run locally:***
 
 ```bash
 go run main.go or go run .
 ```
-***Run using Docker:***
 
-```bash
-$ ./run.sh
-```
-***or***
-```bash
-$ docker image build -f Dockerfile -t ascii-art-web-docker .
-$ docker container run -p 8080:8080 --detach --name ascii-art-web ascii-art-web-docker
-```
+
 
 
 1. Open http://localhost:8080/ in a browser
-2. Type any text in english layout
+2. Type any text
 3. Choose the preferred banner
-4. Click the "Submit" button and see the result!
+4. Click the "Submit" button and see the result
+5. Click the "Download" button to download the result as a file
 
 ## Author
 
