@@ -82,20 +82,20 @@ func Dowloader(w http.ResponseWriter, r *http.Request) {
 
 	tmpFile, err := ioutil.TempFile("", "result.txt")
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		ErrorHandler(500, w, r)
 		return
 	}
 	defer os.Remove(tmpFile.Name())
 
 	_, err = tmpFile.Write([]byte(asciiArt))
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		ErrorHandler(500, w, r)
 		return
 	}
 
 	fileInfo, err := tmpFile.Stat()
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		ErrorHandler(500, w, r)
 		return
 	}
 
