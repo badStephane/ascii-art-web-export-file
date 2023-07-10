@@ -9,7 +9,7 @@ import (
 )
 
 // RevolveAscii receive a list of arguments and prints the corresponding ascii-art graphical representation with the adequate formatting.
-func AsciiGenerator(input, banner string) (string, error) {
+func  AsciiGenerator(input, banner string) (string, error) {
 	var result string
 	input = strings.ReplaceAll(input, "\r\n", "\n")
 	if !ValidInput(input) || !IsValidBanner(banner) {

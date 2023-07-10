@@ -76,9 +76,19 @@ func CreateAsciiHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 func Dowloader(w http.ResponseWriter, r *http.Request) {
+
 	text := r.FormValue("input")
 	banner := r.FormValue("banner")
-	asciiArt, _ := dpkg.AsciiGenerator(text, banner)
+
+	asciiArt, err := dpkg.AsciiGenerator(text, banner)
+	if err != nil {
+		if err.Error() == "Bad Request" {
+			ErrorHandler(400, w, r)
+			return
+		}
+		ErrorHandler(404, w, r)
+		return
+	}
 
 	tmpFile, err := ioutil.TempFile("", "result.txt")
 	if err != nil {
